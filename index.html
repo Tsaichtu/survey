@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jo Malone London | 尋找你的專屬香氛</title>
+    <!-- 引入 Google Fonts 營造英倫奢華襯線與黑體質感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 品牌視覺設計變數 */
+        :root {
+            --bg-cream: #FCFBF9;      /* 經典奶油白背景 */
+            --card-bg: #F6F4EF;       /* 柔和香檳淺灰卡片 */
+            --ink-black: #1C1C1C;     /* 曜石黑主色與按鈕 */
+            --ink-hover: #383838;     /* 按鈕懸停深灰 */
+            --text-primary: #1A1A1A;  /* 主要文字 */
+            --text-secondary: #666460;/* 次要說明文字 */
+            --border-subtle: #E2DFD7; /* 細緻框線 */
+            --gold-accent: #B8A378;   /* 奢華香檳金點綴 */
+            --transition-smooth: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* 基礎重置與排版 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-primary);
+            font-family: 'Noto Serif TC', 'Cormorant Garamond', serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 頂部品牌導覽列 */
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 2rem 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            background-color: var(--bg-cream);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 0.25em;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--ink-black);
+        }
+
+        .brand-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            margin-top: 2px;
+            color: var(--text-secondary);
+        }
+
+        /* 主遊戲容器 */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 820px;
+            padding: 2.5rem 1.5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 畫面切換動畫容器 */
+        .screen {
+            width: 100%;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 進度條設計 */
+        .progress-wrapper {
+            width: 100%;
+            max-width: 360px;
+            margin-bottom: 2.5rem;
+        }
+
+        .progress-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 2px;
+            background-color: var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--ink-black);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        /* 標題與文字 */
+        h1.hero-title {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.2rem;
+        }
+
+        h2.question-title {
+            font-size: 1.55rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-bottom: 2.2rem;
+            max-width: 600px;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 520px;
+            margin-bottom: 2.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* 選項卡片網格 */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            h1.hero-title {
+                font-size: 1.6rem;
+            }
+            h2.question-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* 互動選項卡片 */
+        .option-card {
+            background-color: var(--card-bg);
+            border: 1px solid transparent;
+            padding: 2rem 1.2rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 190px;
+            position: relative;
+        }
+
+        .option-card:hover {
+            border-color: var(--ink-black);
+            transform: translateY(-5px);
+            background-color: #FFFFFF;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        .option-card:active {
+            transform: scale(0.98);
+        }
+
+        .option-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.85;
+            transition: transform 0.3s ease;
+        }
+
+        .option-card:hover .option-icon {
+            transform: scale(1.15);
+        }
+
+        .option-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .option-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* 品牌經典黑色按鈕 */
+        .btn-primary {
+            background-color: var(--ink-black);
+            color: #FFFFFF;
+            border: none;
+            padding: 1rem 3rem;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ink-hover);
+            letter-spacing: 0.25em;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--ink-black);
+            border: 1px solid var(--ink-black);
+            padding: 0.85rem 2.2rem;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--card-bg);
+        }
+
+        /* 結果展示區 */
+        .result-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 680px;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--border-subtle);
+            position: relative;
+        }
+
+        .result-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .bottle-display {
+            width: 160px;
+            height: 240px;
+            margin: 1.5rem 0;
+            filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.12));
+            animation: floatBottle 4s ease-in-out infinite;
+        }
+
+        @keyframes floatBottle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .result-en-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.3rem;
+        }
+
+        .result-zh-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .result-price {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-notes {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .note-item {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+        }
+
+        .note-label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .result-story {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2.2rem;
+            line-height: 1.8;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* 聯繫表單樣式（融入品牌極簡美學） */
+        .lead-form-wrapper {
+            width: 100%;
+            max-width: 440px;
+            margin: 1.5rem 0 2rem;
+            padding-top: 1.8rem;
+            border-top: 1px solid var(--border-subtle);
+            text-align: left;
+        }
+
+        .lead-form-title {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-align: center;
+            margin-bottom: 0.4rem;
+            color: var(--ink-black);
+        }
+
+        .lead-form-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 1.4rem;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--ink-black);
+        }
+
+        .btn-submit-form {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.9rem;
+        }
+
+        .btn-submit-form:disabled {
+            background-color: #888682;
+            cursor: not-allowed;
+        }
+
+        .form-status-msg {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            text-align: center;
+            letter-spacing: 0.05em;
+            min-height: 1.2rem;
+        }
+
+        .form-status-msg.success {
+            color: #2E5A36;
+        }
+
+        .form-status-msg.error {
+            color: #9A2C2C;
+        }
+
+        /* 模擬分析過場畫面 */
+        .loading-circle {
+            width: 42px;
+            height: 42px;
+            border: 1.5px solid var(--border-subtle);
+            border-top-color: var(--ink-black);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 自訂通知提示框 (替代 alert) */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background-color: var(--ink-black);
+            color: #FFFFFF;
+            padding: 0.9rem 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+            border-top: 1px solid var(--border-subtle);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 品牌頁首 -->
+    <header>
+        <div class="brand-logo">JO MALONE</div>
+        <div class="brand-sub">LONDON</div>
+    </header>
+
+    <!-- 互動遊戲主體 -->
+    <main>
+        <!-- 畫面 1: 歡迎首頁 -->
+        <section id="screen-start" class="screen active">
+            <!-- 裝飾性極簡 SVG 香氛圖騰 -->
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8A378" stroke-width="1" style="margin-bottom: 1.5rem;">
+                <rect x="6" y="8" width="12" height="13" rx="1"></rect>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+                <circle cx="12" cy="4" r="1.5"></circle>
+                <line x1="8" y1="14" x2="16" y2="14"></line>
+            </svg>
+            <h1 class="hero-title">尋找你的命定英倫香氛</h1>
+            <p class="subtitle">
+                氣味是隱形的奢華印記。透過三個靜謐的感官選擇，我們將為您從三款經典香氛中，尋覓最契合靈魂的那一抹香氣。
+            </p>
+            <button class="btn-primary" id="btn-start">開始香氛探索</button>
+        </section>
+
+        <!-- 畫面 2: 測驗問答區 -->
+        <section id="screen-quiz" class="screen">
+            <div class="progress-wrapper">
+                <div class="progress-text" id="progress-text">QUESTION 01 / 03</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <h2 class="question-title" id="question-title">問題載入中...</h2>
+            <div class="options-grid" id="options-grid">
+                <!-- 選項將由 JavaScript 動態生成 -->
+            </div>
+        </section>
+
+        <!-- 畫面 3: 調香分析過場 -->
+        <section id="screen-loading" class="screen">
+            <div class="loading-circle"></div>
+            <p class="subtitle" style="margin-bottom: 0;">正在為您調和專屬香氛配方...</p>
+        </section>
+
+        <!-- 畫面 4: 結果揭曉頁 -->
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <div class="result-tag">YOUR SIGNATURE SCENT</div>
+                
+                <!-- 動態注入的精美 SVG 香水瓶身 -->
+                <div class="bottle-display" id="result-bottle"></div>
+
+                <div class="result-en-name" id="result-en-name"></div>
+                <div class="result-zh-name" id="result-zh-name"></div>
+                <div class="result-price" id="result-price"></div>
+
+                <div class="result-notes" id="result-notes"></div>
+
+                <p class="result-story" id="result-story"></p>
+
+                <!-- 聯繫方式表單 (資料寫入 Google 試算表) -->
+                <div class="lead-form-wrapper">
+                    <div class="lead-form-title">領取您的專屬香氛試香體驗</div>
+                    <div class="lead-form-subtitle">留下聯繫方式，我們將為您保留專屬香氛禮遇</div>
+                    <form id="lead-form">
+                        <div class="form-group">
+                            <label class="form-label" for="input-name">您的姓名 *</label>
+                            <input type="text" id="input-name" class="form-input" placeholder="請輸入姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="input-email">電子信箱 *</label>
+                            <input type="email" id="input-email" class="form-input" placeholder="example@mail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="input-phone">聯絡電話 *</label>
+                            <input type="tel" id="input-phone" class="form-input" placeholder="09xx-xxx-xxx" required>
+                        </div>
+                        <button type="submit" class="btn-primary btn-submit-form" id="btn-submit-lead">送出領取禮遇</button>
+                        <div class="form-status-msg" id="form-status-msg"></div>
+                    </form>
+                </div>
+
+                <div class="action-group">
+                    <button class="btn-primary" id="btn-buy">立即購買</button>
+                    <button class="btn-secondary" id="btn-restart">重新測驗</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 自訂 Toast 提示 -->
+    <div id="toast" class="toast">已將您的專屬香氛加入購物袋</div>
+
+    <footer>
+        © JO MALONE LONDON 香氛探索體驗 | 專為您的感官設計
+    </footer>
+
+    <script>
+        /**
+         * 1. 香氛資料庫 (對應截圖中的三款經典香水)
+         */
+        const perfumes = {
+            myrrh: {
+                id: 'myrrh',
+                enName: 'Myrrh & Tonka Cologne Intense',
+                zhName: '沒藥與零陵香芳醇香水',
+                price: '100ml NT$7,950',
+                notes: {
+                    top: '法國薰衣草',
+                    heart: '歐莫克沒藥',
+                    base: '零陵香豆'
+                },
+                story: '溫暖、深邃且令人著迷。您擁有一種低調而迷人的神秘感，如同納米比亞沙漠黃昏時分的琥珀光影，馥郁的樹脂與甜美零陵香交織出無法忽視的奢華氣場。',
+                // 繪製深琥珀黑玻璃瓶身 (芳醇系列)
+                svg: `
+                    <svg viewBox="0 0 160 240" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="myrrhGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#24130C"/>
+                                <stop offset="25%" stop-color="#4A2B1D"/>
+                                <stop offset="70%" stop-color="#2A160D"/>
+                                <stop offset="100%" stop-color="#140905"/>
+                            </linearGradient>
+                            <linearGradient id="silverCap" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F5F5F5"/>
+                                <stop offset="40%" stop-color="#B0B0B0"/>
+                                <stop offset="100%" stop-color="#555555"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- 圓形銀色瓶蓋 -->
+                        <rect x="64" y="42" width="32" height="14" fill="url(#silverCap)" rx="2"/>
+                        <ellipse cx="80" cy="30" rx="22" ry="18" fill="url(#silverCap)"/>
+                        <!-- 深琥珀玻璃瓶身 -->
+                        <rect x="35" y="56" width="90" height="168" rx="6" fill="url(#myrrhGlass)" stroke="#1A0C07" stroke-width="2"/>
+                        <!-- 瓶身反光細節 -->
+                        <rect x="42" y="64" width="6" height="152" rx="3" fill="#FFFFFF" opacity="0.12"/>
+                        <!-- 燙金極簡字體 -->
+                        <text x="80" y="118" font-family="Cormorant Garamond, serif" font-size="9" fill="#E6D5B8" text-anchor="middle" letter-spacing="1.5">JO MALONE</text>
+                        <text x="80" y="128" font-family="Cormorant Garamond, serif" font-size="5" fill="#C9B38C" text-anchor="middle" letter-spacing="2">LONDON</text>
+                        <text x="80" y="175" font-family="Cormorant Garamond, serif" font-size="7" fill="#E6D5B8" text-anchor="middle" letter-spacing="1">MYRRH</text>
+                        <text x="80" y="185" font-family="Cormorant Garamond, serif" font-size="7" fill="#E6D5B8" text-anchor="middle" letter-spacing="1">& TONKA</text>
+                        <text x="80" y="198" font-family="Cormorant Garamond, serif" font-size="4.5" fill="#C9B38C" text-anchor="middle" letter-spacing="1">COLOGNE INTENSE</text>
+                    </svg>
+                `
+            },
+            cypress: {
+                id: 'cypress',
+                enName: 'Cypress & Grapevine Cologne Intense',
+                zhName: '絲柏與葡萄藤芳醇香水',
+                price: '100ml NT$7,950',
+                notes: {
+                    top: '絲柏',
+                    heart: '葡萄藤',
+                    base: '苔蘚'
+                },
+                story: '沉穩、優雅且富有生命力。您宛如漫步於綠意盎然的空中花園，清新的木質芳香揉合深邃的琥珀與苔蘚，展現出內斂而堅定的現代紳士與知性風範。',
+                // 繪製墨綠曜黑玻璃瓶身 (芳醇系列)
+                svg: `
+                    <svg viewBox="0 0 160 240" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="cypressGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#131A0F"/>
+                                <stop offset="25%" stop-color="#283520"/>
+                                <stop offset="70%" stop-color="#161E11"/>
+                                <stop offset="100%" stop-color="#0B0F08"/>
+                            </linearGradient>
+                            <linearGradient id="silverCap2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F5F5F5"/>
+                                <stop offset="40%" stop-color="#B0B0B0"/>
+                                <stop offset="100%" stop-color="#555555"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="64" y="42" width="32" height="14" fill="url(#silverCap2)" rx="2"/>
+                        <ellipse cx="80" cy="30" rx="22" ry="18" fill="url(#silverCap2)"/>
+                        <rect x="35" y="56" width="90" height="168" rx="6" fill="url(#cypressGlass)" stroke="#0D120A" stroke-width="2"/>
+                        <rect x="42" y="64" width="6" height="152" rx="3" fill="#FFFFFF" opacity="0.12"/>
+                        <text x="80" y="118" font-family="Cormorant Garamond, serif" font-size="9" fill="#E6E8E3" text-anchor="middle" letter-spacing="1.5">JO MALONE</text>
+                        <text x="80" y="128" font-family="Cormorant Garamond, serif" font-size="5" fill="#C4C9BD" text-anchor="middle" letter-spacing="2">LONDON</text>
+                        <text x="80" y="175" font-family="Cormorant Garamond, serif" font-size="7" fill="#E6E8E3" text-anchor="middle" letter-spacing="1">CYPRESS</text>
+                        <text x="80" y="185" font-family="Cormorant Garamond, serif" font-size="7" fill="#E6E8E3" text-anchor="middle" letter-spacing="1">& GRAPEVINE</text>
+                        <text x="80" y="198" font-family="Cormorant Garamond, serif" font-size="4.5" fill="#C4C9BD" text-anchor="middle" letter-spacing="1">COLOGNE INTENSE</text>
+                    </svg>
+                `
+            },
+            sage: {
+                id: 'sage',
+                enName: 'Wood Sage & Sea Salt Cologne',
+                zhName: '鼠尾草與海鹽香水',
+                price: '100ml NT$5,850',
+                notes: {
+                    top: '秋葵籽',
+                    heart: '海鹽',
+                    base: '鼠尾草'
+                },
+                story: '自由、純淨且充滿呼吸感。您渴望逃離城市的喧囂，海風捲起浪花拍打著懸崖，清新的礦物鹽香與鼠尾草的草本大地氣息，正是您最自在迷人的生活態度。',
+                // 繪製經典透明玻璃瓶身與奶油白標籤
+                svg: `
+                    <svg viewBox="0 0 160 240" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="clearGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#E8EAED"/>
+                                <stop offset="20%" stop-color="#FFFFFF"/>
+                                <stop offset="80%" stop-color="#F2F4F7"/>
+                                <stop offset="100%" stop-color="#D1D5DB"/>
+                            </linearGradient>
+                            <linearGradient id="silverCap3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="40%" stop-color="#C0C0C0"/>
+                                <stop offset="100%" stop-color="#666666"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="64" y="42" width="32" height="14" fill="url(#silverCap3)" rx="2"/>
+                        <ellipse cx="80" cy="30" rx="22" ry="18" fill="url(#silverCap3)"/>
+                        <!-- 透明玻璃瓶身 -->
+                        <rect x="35" y="56" width="90" height="168" rx="6" fill="url(#clearGlass)" stroke="#B8BCC2" stroke-width="1.5"/>
+                        <!-- 經典奶油白標籤 -->
+                        <rect x="48" y="88" width="64" height="108" fill="#FAF8F0" stroke="#1C1C1C" stroke-width="1"/>
+                        <rect x="51" y="91" width="58" height="102" fill="none" stroke="#1C1C1C" stroke-width="0.4"/>
+                        <text x="80" y="112" font-family="Cormorant Garamond, serif" font-size="7.5" fill="#1C1C1C" text-anchor="middle" letter-spacing="1">JO MALONE</text>
+                        <text x="80" y="120" font-family="Cormorant Garamond, serif" font-size="4" fill="#444444" text-anchor="middle" letter-spacing="1.5">LONDON</text>
+                        <!-- 品牌小徽章 -->
+                        <rect x="70" y="132" width="20" height="16" fill="#1C1C1C"/>
+                        <text x="80" y="143" font-family="Cormorant Garamond, serif" font-size="7" font-style="italic" fill="#FAF8F0" text-anchor="middle">JM</text>
+                        <text x="80" y="166" font-family="Cormorant Garamond, serif" font-size="6" fill="#1C1C1C" text-anchor="middle" letter-spacing="0.8">WOOD SAGE</text>
+                        <text x="80" y="175" font-family="Cormorant Garamond, serif" font-size="6" fill="#1C1C1C" text-anchor="middle" letter-spacing="0.8">& SEA SALT</text>
+                        <text x="80" y="185" font-family="Cormorant Garamond, serif" font-size="4" fill="#555555" text-anchor="middle" letter-spacing="1">COLOGNE</text>
+                    </svg>
+                `
+            }
+        };
+
+        /**
+         * 2. 測驗題庫設計
+         */
+        const questions = [
+            {
+                title: "如果此刻能開啟一趟旅程，哪個場景最能觸動你的靈魂？",
+                options: [
+                    {
+                        icon: "🕯️",
+                        title: "黃昏的沙漠營火",
+                        desc: "溫暖金色的光影，空气中瀰漫著神秘的木質與微甜暖意。",
+                        target: "myrrh"
+                    },
+                    {
+                        icon: "🌿",
+                        title: "古老的空中花園",
+                        desc: "高聳常青的樹木與攀援植物，沉靜、優雅且充滿層次。",
+                        target: "cypress"
+                    },
+                    {
+                        icon: "🌊",
+                        title: "微風輕拂的懸崖海岸",
+                        desc: "海浪拍打礁石，伴隨著清爽的空氣與無邊無際的自由。",
+                        target: "sage"
+                    }
+                ]
+            },
+            {
+                title: "您希望身上的香氣，為旁人帶來什麼樣的第一印象？",
+                options: [
+                    {
+                        icon: "✨",
+                        title: "性感而令人著迷",
+                        desc: "如同絲絨般溫潤包覆，留下深邃難忘的餘韻。",
+                        target: "myrrh"
+                    },
+                    {
+                        icon: "🏛️",
+                        title: "知性而穩重大器",
+                        desc: "展現不凡品味與內斂力量，令人感到安心信任。",
+                        target: "cypress"
+                    },
+                    {
+                        icon: "🍃",
+                        title: "純淨而毫無距離感",
+                        desc: "清新自然、不做作，宛如剛沐浴在晨光之中。",
+                        target: "sage"
+                    }
+                ]
+            },
+            {
+                title: "在忙碌的一天結束後，您最偏好哪一種放鬆儀式？",
+                options: [
+                    {
+                        icon: "🍷",
+                        title: "小酌一杯溫熱紅酒",
+                        desc: "伴隨著爵士樂與昏黃燈光，享受奢華的獨處時光。",
+                        target: "myrrh"
+                    },
+                    {
+                        icon: "📖",
+                        title: "在書房靜心閱讀",
+                        desc: "翻閱著紙本書籍，感受時間在墨香與木頭氣息中慢下來。",
+                        target: "cypress"
+                    },
+                    {
+                        icon: "🚶",
+                        title: "赤腳在微涼的草地散步",
+                        desc: "深呼吸新鮮空氣，讓身心徹底歸零、重獲輕盈。",
+                        target: "sage"
+                    }
+                ]
+            }
+        ];
+
+        /**
+         * 3. 遊戲狀態管理
+         */
+        let currentStep = 0;
+        let scores = { myrrh: 0, cypress: 0, sage: 0 };
+        let selectedResultId = 'sage';
+
+        // DOM 元素參照
+        const screens = {
+            start: document.getElementById('screen-start'),
+            quiz: document.getElementById('screen-quiz'),
+            loading: document.getElementById('screen-loading'),
+            result: document.getElementById('screen-result')
+        };
+
+        const progressText = document.getElementById('progress-text');
+        const progressFill = document.getElementById('progress-fill');
+        const questionTitle = document.getElementById('question-title');
+        const optionsGrid = document.getElementById('options-grid');
+        const toast = document.getElementById('toast');
+
+        /**
+         * 切換顯示畫面
+         */
+        function showScreen(screenKey) {
+            Object.values(screens).forEach(s => {
+                s.classList.remove('active');
+            });
+            setTimeout(() => {
+                screens[screenKey].classList.add('active');
+            }, 50);
+        }
+
+        /**
+         * 渲染當前題目
+         */
+        function renderQuestion() {
+            const q = questions[currentStep];
+            
+            // 更新進度條
+            const stepDisplay = String(currentStep + 1).padStart(2, '0');
+            progressText.textContent = `QUESTION ${stepDisplay} / 0${questions.length}`;
+            progressFill.style.width = `${((currentStep + 1) / questions.length) * 100}%`;
+
+            // 更新題目標題
+            questionTitle.textContent = q.title;
+
+            // 清空並重新建立選項卡片
+            optionsGrid.innerHTML = '';
+            q.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.innerHTML = `
+                    <div class="option-icon">${opt.icon}</div>
+                    <div class="option-title">${opt.title}</div>
+                    <div class="option-desc">${opt.desc}</div>
+                `;
+                card.addEventListener('click', () => handleSelectOption(opt.target));
+                optionsGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * 處理玩家選擇
+         */
+        function handleSelectOption(targetPerfume) {
+            // 計分
+            scores[targetPerfume] += 1;
+
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                // 輕微淡出效果後切換下一題
+                screens.quiz.style.opacity = '0';
+                setTimeout(() => {
+                    renderQuestion();
+                    screens.quiz.style.opacity = '1';
+                }, 300);
+            } else {
+                // 結束測驗，進入分析過場
+                calculateAndShowResult();
+            }
+        }
+
+        /**
+         * 計算最高分並顯示命定香氛
+         */
+        function calculateAndShowResult() {
+            showScreen('loading');
+
+            // 找出分數最高的香氛 (若同分則隨機挑選或依序決定)
+            let maxScore = -1;
+            let winners = [];
+            for (const [key, value] of Object.entries(scores)) {
+                if (value > maxScore) {
+                    maxScore = value;
+                    winners = [key];
+                } else if (value === maxScore) {
+                    winners.push(key);
+                }
+            }
+            // 同分時取第一個，或隨機
+            selectedResultId = winners[Math.floor(Math.random() * winners.length)];
+            const perfume = perfumes[selectedResultId];
+
+            // 填充結果資料
+            document.getElementById('result-bottle').innerHTML = perfume.svg;
+            document.getElementById('result-en-name').textContent = perfume.enName;
+            document.getElementById('result-zh-name').textContent = perfume.zhName;
+            document.getElementById('result-price').textContent = perfume.price;
+            document.getElementById('result-story').textContent = perfume.story;
+            document.getElementById('result-notes').innerHTML = `
+                <div class="note-item"><span class="note-label">前調 TOP</span>${perfume.notes.top}</div>
+                <div class="note-item"><span class="note-label">中調 HEART</span>${perfume.notes.heart}</div>
+                <div class="note-item"><span class="note-label">基調 BASE</span>${perfume.notes.base}</div>
+            `;
+
+            // 延遲 1.2 秒營造調香儀式感
+            setTimeout(() => {
+                showScreen('result');
+            }, 1200);
+        }
+
+        /**
+         * 顯示底部提示訊息
+         */
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        /**
+         * 綁定按鈕事件
+         */
+        document.getElementById('btn-start').addEventListener('click', () => {
+            currentStep = 0;
+            scores = { myrrh: 0, cypress: 0, sage: 0 };
+            renderQuestion();
+            showScreen('quiz');
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+            currentStep = 0;
+            scores = { myrrh: 0, cypress: 0, sage: 0 };
+            renderQuestion();
+            showScreen('quiz');
+        });
+
+        document.getElementById('btn-buy').addEventListener('click', () => {
+            const p = perfumes[selectedResultId];
+            showToast(`已將「${p.zhName}」加入您的購物袋`);
+        });
+
+        /**
+         * 4. Google 試算表表單串接 (避開 CORS 錯誤)
+         * 請將下方 GAS_WEB_APP_URL 替換為您部署後的「網頁應用程式網址」
+         */
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxj3y8sT56sJ9zS1Q2G5gnB6ILcjqVIdvaBGErB9c-hrb_4wdtNYVv2A50bv3y8H9Pr/exec';
+
+        const leadForm = document.getElementById('lead-form');
+        const btnSubmitLead = document.getElementById('btn-submit-lead');
+        const formStatusMsg = document.getElementById('form-status-msg');
+
+        leadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('input-name').value.trim();
+            const email = document.getElementById('input-email').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const perfume = perfumes[selectedResultId];
+
+            if (!name || !email || !phone) {
+                formStatusMsg.className = 'form-status-msg error';
+                formStatusMsg.textContent = '請完整填寫所有必填欄位。';
+                return;
+            }
+
+            // 鎖定按鈕避免重複送出
+            btnSubmitLead.disabled = true;
+            btnSubmitLead.textContent = '資料傳送中...';
+            formStatusMsg.className = 'form-status-msg';
+            formStatusMsg.textContent = '';
+
+            // 準備要寫入 GAS 的資料 (與 GAS 的欄位名稱對應)
+            const payload = {
+                name: name,
+                email: email,
+                phone: phone,
+                perfumeZh: perfume.zhName,
+                perfumeEn: perfume.enName
+            };
+
+            try {
+                // 使用 text/plain 與 mode: 'no-cors' 可完美避開瀏覽器 CORS OPTIONS 預檢錯誤
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                // no-cors 模式下無法讀取回應內容，若未拋出網路錯誤即視為成功送出
+                formStatusMsg.className = 'form-status-msg success';
+                formStatusMsg.textContent = '資料已成功送出！感謝您的參與。';
+                showToast('聯繫資料已儲存，專屬禮遇已為您保留');
+                leadForm.reset();
+            } catch (error) {
+                console.error('送出表單失敗：', error);
+                formStatusMsg.className = 'form-status-msg error';
+                formStatusMsg.textContent = '傳送時發生錯誤，請稍後再試或檢查 GAS 網址設定。';
+            } finally {
+                btnSubmitLead.disabled = false;
+                btnSubmitLead.textContent = '送出領取禮遇';
+            }
+        });
+    </script>
+</body>
+</html>
